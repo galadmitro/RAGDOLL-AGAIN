@@ -9,28 +9,23 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 description="${mod_description}"
 
-# Define NeoForge dependency
-[[mixins]]
-config="${mod_id}.mixins.json" # Optional if using Mixins
-
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[21.1.0,)"
+    versionRange="[${neo_version},)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
     type="required"
-    versionRange="[1.21.1]"
+    versionRange="[${minecraft_version}]"
     ordering="NONE"
     side="BOTH"
 
-# Sable Library Dependency declaration
 [[dependencies.${mod_id}]]
     modId="sable"
-    type="required" # Change to "optional" if Sable isn't mandatory
-    versionRange="[2.0.5,)"
+    type="optional"
+    versionRange="[0.0.0,)"
     ordering="AFTER"
     side="BOTH"
