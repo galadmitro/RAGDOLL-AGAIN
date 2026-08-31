@@ -26,7 +26,28 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    mavenCentral()
+    
+    // 1. CurseMaven Repository (For downloading mods directly via CurseForge IDs)
+    maven {
+        name = "CurseMaven"
+        url = "https://cursemaven.com"
+    }
+
+    // 2. Local 'libs' directory repository
+    flatDir {
+        dir 'libs'
+    }
+}
+
+dependencies {
+    // NeoForge dependencies are managed by ModDevGradle plugin automatically
+    
+    // --- OPTION A: Load ALL JARs placed in the 'libs' folder ---
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    
+    // --- OPTION B: CurseMaven Dependency (Uncomment and replace IDs if preferred) ---
+    // implementation "curse.maven:sable-1100344:5678900" 
 }
 
 base {
